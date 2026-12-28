@@ -535,7 +535,7 @@ def test_competition_init_surfaces_kaggle_failure_without_success_output(
     def raise_kaggle_error(*args: object) -> object:
         raise KaggleError("rules not accepted")
 
-    monkeypatch.setattr("kaggle_template.cli.SubprocessKaggleClient", lambda: object())
+    monkeypatch.setattr("kaggle_template.cli.SubprocessKaggleClient", object)
     monkeypatch.setattr("kaggle_template.cli.initialize_competition", raise_kaggle_error)
 
     result = runner.invoke(
@@ -683,7 +683,7 @@ def test_competition_init_reports_initialization_errors_without_traceback(
     def raise_value_error(*args: object) -> object:
         raise ValueError("repository is initialized for 'other'")
 
-    monkeypatch.setattr("kaggle_template.cli.SubprocessKaggleClient", lambda: object())
+    monkeypatch.setattr("kaggle_template.cli.SubprocessKaggleClient", object)
     monkeypatch.setattr("kaggle_template.cli.initialize_competition", raise_value_error)
 
     result = runner.invoke(

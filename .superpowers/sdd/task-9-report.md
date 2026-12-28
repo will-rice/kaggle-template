@@ -43,7 +43,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - `4 files reformatted, 39 files left unchanged`
    - `All checks passed!`
    - `Success: no issues found in 29 source files`
@@ -55,7 +54,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - `Resolved 59 packages in 3ms`
 
 3. Format check:
@@ -65,7 +63,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - `43 files already formatted`
 
 4. Lint:
@@ -75,7 +72,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - `All checks passed!`
 
 5. Type check:
@@ -85,7 +81,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - `Success: no issues found in 29 source files`
 
 6. Full test and docs matrix:
@@ -95,7 +90,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - `74 passed in 0.83s`
    - Total coverage: `94%`
 
@@ -106,7 +100,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - `ruff check...Passed`
    - `ruff format...Passed`
    - `mypy...Passed`
@@ -119,7 +112,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - `ruff check...Passed`
    - `ruff format...Passed`
    - `mypy...Passed`
@@ -132,7 +124,6 @@ This established the expected RED state before adding pre-commit and CI configur
    ```
 
    Result:
-
    - no output
 
 10. CLI definition of done check:
@@ -142,7 +133,6 @@ This established the expected RED state before adding pre-commit and CI configur
     ```
 
     Result:
-
     - commands listed: `competition-init`, `train`, `predict`, `submit`
 
 11. Skill inventory check:
@@ -152,7 +142,6 @@ This established the expected RED state before adding pre-commit and CI configur
     ```
 
     Result:
-
     - exactly 6 skill files found:
       - `.agents/skills/baseline-creation/SKILL.md`
       - `.agents/skills/competition-setup/SKILL.md`
@@ -168,7 +157,6 @@ This established the expected RED state before adding pre-commit and CI configur
     ```
 
     Result:
-
     - all 8 paths were printed by `git check-ignore`
 
 ## Self-review

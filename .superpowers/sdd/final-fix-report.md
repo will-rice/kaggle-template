@@ -5,15 +5,15 @@
 
 ## Commits
 
-| Commit | Summary | Findings |
-|---|---|---|
-| 376d9ef | fix: support real Kaggle CLI metadata, downloads, and re-init | 1, 3, 8 (+ real-CLI download/submit args) |
-| 9721260 | fix: infer submission identifier from multi-column samples | 2 |
-| 4ad1c3f | fix: harden submit gate and report CLI errors concisely | 4, 7, 10 |
-| cefbdfb | fix: write latest pointer atomically and record honest provenance | 5, 9, 12, 13 |
-| 152a092 | test: enforce network-free synthetic workflow and document submission contract | 6, 11 |
-| 17b0ed5 | style: apply Ruff Markdown formatting to plan code blocks | pre-existing CI failure hidden by the cache |
-| HEAD | fix: finalize final-review submit and safety edges | final Important follow-up + adjacent cheap minors |
+| Commit  | Summary                                                                        | Findings                                          |
+| ------- | ------------------------------------------------------------------------------ | ------------------------------------------------- |
+| 376d9ef | fix: support real Kaggle CLI metadata, downloads, and re-init                  | 1, 3, 8 (+ real-CLI download/submit args)         |
+| 9721260 | fix: infer submission identifier from multi-column samples                     | 2                                                 |
+| 4ad1c3f | fix: harden submit gate and report CLI errors concisely                        | 4, 7, 10                                          |
+| cefbdfb | fix: write latest pointer atomically and record honest provenance              | 5, 9, 12, 13                                      |
+| 152a092 | test: enforce network-free synthetic workflow and document submission contract | 6, 11                                             |
+| 17b0ed5 | style: apply Ruff Markdown formatting to plan code blocks                      | pre-existing CI failure hidden by the cache       |
+| HEAD    | fix: finalize final-review submit and safety edges                             | final Important follow-up + adjacent cheap minors |
 
 ## Changes by finding
 
@@ -50,14 +50,14 @@
 
 ## RED/GREEN evidence
 
-| Area | RED (tests before implementation) | GREEN |
-|---|---|---|
-| Kaggle/init (1, 3, 8, download/submit args) | `16 failed, 20 passed` in `tests/test_kaggle_initialize.py` | `36 passed` |
-| Identifier inference (2) | `tests/test_submissions.py` collection `ImportError: resolve_submission_identifier`; `test_predict_infers_identifier...` `1 failed, 4 passed` | `101 passed` (full suite) |
-| CLI (4, 7, 10) | `20 failed, 11 passed` in `tests/test_cli.py` | `31 passed` |
-| Records/latest/provenance (5, 9, 12) | `tests/test_records.py` `ImportError: atomic_write_text`; `2 failed, 121 passed` (synthetic provenance, latest spy) | `131 passed` |
-| Socket/docs (6, 11) | `ModuleNotFoundError: pytest_socket`; `2 failed, 128 passed` (CI contract, README contract) | `132 passed` |
-| AST boundary (13) | Test-only strengthening: the old substring test missed `import competition`; the new parametrized detector cases prove both forms are caught. No production code changed, so there is no failing production test. | passes |
+| Area                                        | RED (tests before implementation)                                                                                                                                                                                 | GREEN                     |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| Kaggle/init (1, 3, 8, download/submit args) | `16 failed, 20 passed` in `tests/test_kaggle_initialize.py`                                                                                                                                                       | `36 passed`               |
+| Identifier inference (2)                    | `tests/test_submissions.py` collection `ImportError: resolve_submission_identifier`; `test_predict_infers_identifier...` `1 failed, 4 passed`                                                                     | `101 passed` (full suite) |
+| CLI (4, 7, 10)                              | `20 failed, 11 passed` in `tests/test_cli.py`                                                                                                                                                                     | `31 passed`               |
+| Records/latest/provenance (5, 9, 12)        | `tests/test_records.py` `ImportError: atomic_write_text`; `2 failed, 121 passed` (synthetic provenance, latest spy)                                                                                               | `131 passed`              |
+| Socket/docs (6, 11)                         | `ModuleNotFoundError: pytest_socket`; `2 failed, 128 passed` (CI contract, README contract)                                                                                                                       | `132 passed`              |
+| AST boundary (13)                           | Test-only strengthening: the old substring test missed `import competition`; the new parametrized detector cases prove both forms are caught. No production code changed, so there is no failing production test. | passes                    |
 
 ## Validation (final, at 17b0ed5)
 
