@@ -26,19 +26,20 @@
 
 ## File Map
 
-| Path | Action | Responsibility |
-|---|---|---|
-| `.skills/nvidia-kaggle-skill/**` | Delete | Remove the copied external implementation and `SOURCE_MANIFEST.sha256`. |
-| `tests/test_nvidia_kaggle_skill.py` | Delete | Remove tests that validate a vendored source snapshot. |
-| `tests/test_repository_contract.py` | Modify | Require the six core skills as a subset and enforce the optional installer documentation and bootstrap isolation. |
-| `README.md` | Modify | Document prerequisites, canonical project install, reload behavior, and deliberate updates. |
-| `pyproject.toml` | Modify | Remove the Ruff exclusion that existed only for vendored NVIDIA source. |
-| `docs/superpowers/specs/2026-09-23-nvidia-kaggle-skill-design.md` | Preserve | Source of truth for this replacement design. |
-| `docs/superpowers/plans/2026-09-23-nvidia-kaggle-skill.md` | Modify | Replace the obsolete vendoring plan with this installer plan. |
+| Path                                                              | Action   | Responsibility                                                                                                    |
+| ----------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------- |
+| `.skills/nvidia-kaggle-skill/**`                                  | Delete   | Remove the copied external implementation and `SOURCE_MANIFEST.sha256`.                                           |
+| `tests/test_nvidia_kaggle_skill.py`                               | Delete   | Remove tests that validate a vendored source snapshot.                                                            |
+| `tests/test_repository_contract.py`                               | Modify   | Require the six core skills as a subset and enforce the optional installer documentation and bootstrap isolation. |
+| `README.md`                                                       | Modify   | Document prerequisites, canonical project install, reload behavior, and deliberate updates.                       |
+| `pyproject.toml`                                                  | Modify   | Remove the Ruff exclusion that existed only for vendored NVIDIA source.                                           |
+| `docs/superpowers/specs/2026-09-23-nvidia-kaggle-skill-design.md` | Preserve | Source of truth for this replacement design.                                                                      |
+| `docs/superpowers/plans/2026-09-23-nvidia-kaggle-skill.md`        | Modify   | Replace the obsolete vendoring plan with this installer plan.                                                     |
 
 ### Task 1: Replace Vendoring With Optional Project Installation
 
 **Files:**
+
 - Delete: `.skills/nvidia-kaggle-skill/**`
 - Delete: `tests/test_nvidia_kaggle_skill.py`
 - Modify: `tests/test_repository_contract.py`
@@ -46,6 +47,7 @@
 - Modify: `pyproject.toml`
 
 **Interfaces:**
+
 - Consumes: NVIDIA's verified catalog identifier `nvidia/skills`; skill name `nvidia-kaggle-skill`; the six core skill names in `SKILLS: set[str]`.
 - Produces: documented command `npx skills@latest add nvidia/skills --skill nvidia-kaggle-skill --yes`; repository contract that `SKILLS <= actual`; no Python API, CLI command, dependency, or runtime side effect.
 

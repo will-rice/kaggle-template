@@ -54,13 +54,13 @@ The Kaggle boundary returns structured results and raises explicit, actionable e
 
 `src/competition` contains the replaceable implementation:
 
-| Module | Responsibility |
-|---|---|
-| `data.py` | Load competition data and construct model-ready inputs. |
-| `validation.py` | Define folds or holdouts and expose validation metadata. |
-| `model.py` | Define the model or algorithm and serialization boundary. |
-| `train.py` | Fit models, calculate metrics, and emit out-of-fold predictions. |
-| `predict.py` | Load trained artifacts and emit test predictions. |
+| Module          | Responsibility                                                   |
+| --------------- | ---------------------------------------------------------------- |
+| `data.py`       | Load competition data and construct model-ready inputs.          |
+| `validation.py` | Define folds or holdouts and expose validation metadata.         |
+| `model.py`      | Define the model or algorithm and serialization boundary.        |
+| `train.py`      | Fit models, calculate metrics, and emit out-of-fold predictions. |
+| `predict.py`    | Load trained artifacts and emit test predictions.                |
 
 These modules depend on framework contracts, not framework internals. The framework must not import modality-specific libraries.
 
